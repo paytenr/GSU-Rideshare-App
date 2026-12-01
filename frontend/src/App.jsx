@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "/api/v1";
+
 function App() {
   const [page, setPage] = useState("login");
   const [email, setEmail] = useState("");
@@ -16,7 +18,7 @@ function App() {
   const handleLogin = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8081/api/v1/auth/login",
+        `${API_BASE_URL}/auth/login`,
         {
           method: "POST",
           headers: {
@@ -56,6 +58,12 @@ const handleLogout = () => {
   setPage("login");
 };
 
+const handleGuestAccess = () => {
+  setToken("");
+  setRides([]);
+  setPage("passenger");
+};
+
 // handleSignup function
 const handleSignup = async () => {
   if (!firstName.trim() || !lastName.trim() || !email.trim() || !password || !confirmPassword) {
@@ -75,7 +83,7 @@ const handleSignup = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:8081/api/v1/auth/register",
+      `${API_BASE_URL}/auth/register`,
       {
         method: "POST",
         headers: {
@@ -131,7 +139,7 @@ const handleJoinRide = async (rideId) => {
 
   try {
     const response = await fetch(
-      `http://localhost:8081/api/v1/rides/${rideId}/requests`,
+      `${API_BASE_URL}/rides/${rideId}/requests`,
       {
         method: "POST",
         headers: {
@@ -167,7 +175,7 @@ useEffect(() => {
   const loadRides = async () => {
     try {
       const response = await fetch(
-        "http://localhost:8081/api/v1/rides",
+        `${API_BASE_URL}/rides`,
         {
           headers:{
             Authorization: `Bearer ${token}`,
@@ -629,6 +637,10 @@ if (page === "settings") {
         onClick={() => setPage("signup")}
       >
         Sign Up
+      </button>
+
+      <button onClick={handleGuestAccess}>
+        Guest Access
       </button>
     </div>
   );
